@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>معهد الشروق الأدنى للتدريب | تدريب مشترك - تصاميم عصرية</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #eef5ff 0%, #d9e7f9 100%);
+      color: #1a2c3f;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    /* خلفية ذات قاعات وأجهزة بشكل غير مباشر عبر نقشات */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* شريط الاعتماد بلون أزرق مميز */
+    .accreditation-bar {
+      background: #0a2540;
+      color: #ebf4ff;
+      padding: 0.7rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      border-bottom: 4px solid #3b82f6;
+      backdrop-filter: blur(2px);
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .license-number {
+      background: rgba(59, 130, 246, 0.2);
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      border: 1px solid #3b82f680;
+    }
+
+    .accred-logo i {
+      color: #60a5fa;
+      font-size: 1.4rem;
+    }
+
+    /* Hero مع لمسات زرقاء وصور أيقونات حاسب + تدريب مشترك */
+    .hero {
+      background: linear-gradient(115deg, #ffffff 0%, #f0f7ff 100%);
+      border-radius: 2rem;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 25px 40px -14px rgba(0, 30, 60, 0.2);
+      border: 1px solid #bbd7fb;
+      backdrop-filter: blur(2px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "🖥️💻";
+      font-size: 130px;
+      opacity: 0.04;
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      font-family: monospace;
+      pointer-events: none;
+      transform: rotate(-10deg);
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(130deg, #0f3b5f, #1e6fa8, #2b8bcb);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+    }
+
+    .mixed-training-badge {
+      background: linear-gradient(125deg, #1e4b6e, #0f6090);
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin: 0.8rem 0 0.2rem;
+      box-shadow: 0 6px 14px rgba(0, 100, 200, 0.2);
+      border: 1px solid #7fb9ff;
+    }
+    .mixed-training-badge i {
+      font-size: 1.4rem;
+    }
+
+    .badge-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0 0.2rem;
+    }
+
+    .badge {
+      background: #e3f0ff;
+      padding: 0.4rem 1.3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #0b4f7c;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+    }
+
+    .badge i {
+      margin-left: 0.5rem;
+      color: #3b82f6;
+    }
+
+    /* شبكة الدورات مع صور بلون أزرق */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .course-card {
+      background: #ffffff;
+      border-radius: 2rem;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 34px 48px -18px #1e3a8a30;
+    }
+
+    .card-header {
+      padding: 1.5rem 1.8rem;
+      background: #fbfeff;
+      border-bottom: 2px solid #cde3fe;
+    }
+
+    .card-header h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #155b8c;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .duration {
+      display: inline-block;
+      background: #d9efff;
+      color: #0c6291;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      font-weight: 800;
+      margin-top: 0.7rem;
+    }
+
+    .hours-badge {
+      background: #c7e2fc;
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-right: 0.6rem;
+    }
+
+    .card-body {
+      padding: 1.5rem 1.8rem;
+    }
+
+    .topic-list li {
+      margin-bottom: 10px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+    .topic-list li i {
+      color: #2b6eaf;
+      width: 1.8rem;
+    }
+
+    .gallery-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #eef4fe;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      width: fit-content;
+      margin-top: 12px;
+    }
+
+    .dev-card {
+      background: linear-gradient(145deg, #ffffff, #f4fafe);
+      border-right: 5px solid #3b82f6;
+    }
+
+    .special-feature {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .feature-tag {
+      background: #e6f0ff;
+      border-radius: 60px;
+      padding: 0.3rem 1rem;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #0460a4;
+    }
+
+    /* قسم صور القاعات والحاسب */
+    .room-showcase {
+      background: linear-gradient(115deg, #eaf5ff, #ffffff);
+      border-radius: 1.8rem;
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #bbdcfe;
+    }
+
+    .room-icon {
+      font-size: 2.8rem;
+      color: #1f6aa5;
+      background: #ffffffc9;
+      border-radius: 30px;
+      padding: 0.2rem;
+    }
+
+    .info-section {
+      background: #ffffffea;
+      backdrop-filter: blur(6px);
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+      border: 1px solid #9ac4f0;
+    }
+
+    .phone-numbers {
+      background: #eaf2fc;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-family: monospace;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .blue-glow {
+      background: #1669a5;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #345a79;
+      border-top: 1px solid #bfdbfe;
+    }
+
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 1.8rem; }
+      .container { padding: 1rem; }
+      .mixed-training-badge { font-size: 0.9rem; }
+    }
+
+    .gender-unified {
+      background: #ecf8ff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+<div class="accreditation-bar">
+  <div class="accred-logo">
+    <i class="fas fa-university"></i>
+    <span>معتمد من المؤسسة العامة للتدريب التقني والمهني (TVTC)</span>
+  </div>
+  <div class="license-number">
+    <i class="fas fa-id-card"></i> رخصة رقم : 49696229
+  </div>
+</div>
+
+<div class="container">
+  
+  <!-- Hero مع عبارة التدريب مشترك رجال ونساء بارزة -->
+  <div class="hero">
+    <h1><i class="fas fa-microchip"></i> معهد الشروق الأدنى للتدريب</h1>
+    <!-- ⭐ العبارة الرئيسية المطلوبة : تدريب مشترك رجال ونساء بشكل عصري -->
+    <div class="mixed-training-badge">
+      <i class="fas fa-user-friends"></i> 
+      <span>التدريب مشترك (رجال ونساء)</span>
+      <i class="fas fa-venus-mars"></i>
+    </div>
+    <div class="badge-wrapper">
+      <span class="badge"><i class="fas fa-desktop"></i> أحدث قاعات تدريبية</span>
+      <span class="badge"><i class="fas fa-chalkboard"></i> معامل حاسب متطورة</span>
+      <span class="badge"><i class="fas fa-user-graduate"></i> مدربون معتمدون</span>
+    </div>
+    <p style="margin-top: 1rem; font-size: 1.05rem; color: #226697;">دورات تقنية معتمدة – بيئة تدريب عصرية بأحدث الوسائط والتقنيات – بيئة مناسبة للجنسين</p>
+    <div class="gallery-badge">
+      <i class="fas fa-laptop-code fa-2x"></i>
+      <span>معامل حاسب آلي مجهزة بالكامل | قاعات تدريب تفاعلية</span>
+      <i class="fas fa-chalkboard-user fa-2x"></i>
+    </div>
+  </div>
+
+  <!-- شبكة الدورات مع أيقونات حاسوب وقاعات -->
+  <div class="courses-grid">
+    <!-- دورة 6 أشهر -->
+    <div class="course-card">
+      <div class="card-header">
+        <h2><i class="fas fa-keyboard"></i> إدخال بيانات ومعالجة نصوص</h2>
+        <div><span class="duration"><i class="far fa-calendar-alt"></i> 6 أشهر</span></div>
+        <div><span class="hours-badge"><i class="fas fa-hourglass-start"></i> 240 ساعة تدريبية</span></div>
+      </div>
+      <div class="card-body">
+        <ul class="topic-list">
+          <li><i class="fas fa-tachometer-alt"></i> برنامج سرعة الطباعة باللمس</li>
+          <li><i class="fas fa-file-word"></i> برنامج محرر النصوص وورد (Word)</li>
+          <li><i class="fas fa-table"></i> برنامج الجداول الحسابية إكسل (Excel)</li>
+          <li><i class="fas fa-desktop"></i> نظري عن نظام ويندوز</li>
+        </ul>
+        <div class="room-showcase">
+          <i class="fas fa-computer room-icon"></i>
+          <span>تدريب على أحدث أجهزة الحاسب الآلي + قاعات متخصصة للرجال والنساء</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- دورة 3 أشهر -->
+    <div class="course-card">
+      <div class="card-header">
+        <h2><i class="fas fa-building"></i> استخدام الحاسب في الأعمال المكتبية</h2>
+        <div><span class="duration"><i class="far fa-calendar-alt"></i> 3 أشهر</span></div>
+        <div><span class="hours-badge"><i class="fas fa-clock"></i> 120 ساعة</span></div>
+      </div>
+      <div class="card-body">
+        <ul class="topic-list">
+          <li><i class="fas fa-file-word"></i> محرر النصوص وورد</li>
+          <li><i class="fas fa-table"></i> الجداول الحسابية إكسل</li>
+          <li><i class="fas fa-chart-line"></i> العروض التقديمية بوربوينت</li>
+          <li><i class="fas fa-desktop"></i> نظري ويندوز</li>
+        </ul>
+        <div class="room-showcase">
+          <i class="fas fa-projector room-icon"></i>
+          <span>معامل حاسب متكاملة ، شاشات تفاعلية، بيئة تدريب مشترك</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- دورة تطويرية شهر -->
+    <div class="course-card dev-card">
+      <div class="card-header">
+        <h2><i class="fas fa-charging-station"></i> دورات تطويرية شهر</h2>
+        <div><span class="duration"><i class="fas fa-calendar-week"></i> مدة شهر (مكثفة)</span></div>
+      </div>
+      <div class="card-body">
+        <ul class="topic-list">
+          <li><i class="fas fa-keyboard"></i> وورد + سرعة الطباعة</li>
+          <li><i class="fas fa-database"></i> قواعد بيانات أكسس (Access)</li>
+          <li><i class="fas fa-microchip"></i> التدريب على أحدث الوسائل التقنية</li>
+        </ul>
+        <div class="special-feature">
+          <span class="feature-tag"><i class="fas fa-chalkboard-user"></i> نخبة من المدربين</span>
+          <span class="feature-tag"><i class="fas fa-laptop"></i> أحدث المختبرات</span>
+        </div>
+        <div style="background:#d9edff; border-radius: 1rem; padding: 0.8rem; margin-top: 12px;">
+          <i class="fas fa-users"></i> تدريب مشترك (رجال ونساء) في قاعات منفصلة ومتكاملة
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- قسم الصور التفصيلي للقاعات وبيئة الحاسب (إضافة أيقونات قاعات وحاسوب) -->
+  <div style="background: linear-gradient(125deg, #cae3ff, #e3f0ff); border-radius: 2rem; padding: 1.8rem; margin: 1rem 0 2rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <i class="fas fa-display fa-3x" style="color:#135b8d;"></i>
+      <div>
+        <h3 style="color:#0b4f76;"><i class="fas fa-camera"></i> قاعات تدريب عصرية ومعامل حاسب آلي</h3>
+        <p>أحدث أجهزة الحاسب، شاشات تفاعلية، إنترنت فائق السرعة، مخصصة للتدريب المشترك براحة تامة.</p>
+      </div>
+    </div>
+    <div>
+      <i class="fas fa-chalkboard-user fa-3x" style="color:#206694;"></i>
+      <i class="fas fa-people-arrows fa-2x" style="margin-right: 12px;"></i>
+    </div>
+  </div>
+
+  <!-- تفاصيل إضافية مع تركيز على التدريب المشترك وصور الحاسب -->
+  <div class="info-section">
+    <h3 style="font-size: 1.6rem; font-weight: 800; color: #1f6192;"><i class="fas fa-cogs"></i> تفاصيل الدورات المتقدمة وبيئة تدريب مشترك</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.2rem;">
+      <div style="flex:1; background:#f7fcff; border-radius: 1.4rem; padding: 1rem; border: 1px solid #bbdef5;">
+        <i class="fas fa-hourglass-half fa-2x" style="color:#2b6eaf;"></i>
+        <h4>دورة إدخال بيانات (240 ساعة)</h4>
+        <p>سرعة الطباعة، وورد، إكسل، مع عمليات محاكاة حقيقية. تتوفر قاعات منفصلة للرجال والنساء بنفس المواصفات.</p>
+        <div><i class="fas fa-computer"></i> أحدث أجهزة الحاسب في جميع القاعات</div>
+      </div>
+      <div style="flex:1; background:#f7fcff; border-radius: 1.4rem; padding: 1rem; border: 1px solid #bbdef5;">
+        <i class="fas fa-laptop-house fa-2x" style="color:#2b6eaf;"></i>
+        <h4>الحاسب في الأعمال المكتبية (120 ساعة)</h4>
+        <p>مايكروسوفت أوفيس مع تطبيقات مكتبية. بيئة تدريب مشترك حيث يتلقى الجميع تدريباً احترافياً.</p>
+      </div>
+      <div style="flex:1; background:#ecf5fe; border-radius: 1.4rem; padding: 1rem; border: 1px solid #86bcfa;">
+        <i class="fas fa-chart-simple fa-2x" style="color:#e68a2e;"></i>
+        <h4>الدورة التطويرية الشهرية (مكثفة)</h4>
+        <p>أكسس، وورد متقدم، قواعد بيانات - التدريب مختلط بمحاضرات تفاعلية وأجهزة محاكاة حديثة.</p>
+      </div>
+    </div>
+    <!-- لافتة إضافية تؤكد التدريب المشترك -->
+    <div style="margin-top: 1.8rem; background: #ccE2ff; border-radius: 2rem; padding: 0.8rem 1.5rem; display: flex; align-items: center; gap: 0.8rem;">
+      <i class="fas fa-people-arrows fa-2x" style="color:#0055a4;"></i>
+      <span style="font-weight: 800;">✔ بيئة محترمة ومناسبة للتدريب المشترك (رجال ونساء) تحت إشراف كفاءات متخصصة</span>
+    </div>
+  </div>
+
+  <!-- الموقع ووسائل الاتصال مع الإشارة لبيئة مشتركة وصور قاعات -->
+  <div class="info-section" style="background: linear-gradient(145deg, #f3f9ff, #eef4fc);">
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+      <div>
+        <div class="info-icon"><i class="fas fa-location-dot fa-2x" style="color:#1e6ea5;"></i></div>
+        <h3><i class="fas fa-map"></i> موقع المعهد</h3>
+        <p><strong>📍 القصيم - الرس – حي الملك فيصل</strong></p>
+        <div class="room-showcase" style="background:#e1efff; margin-top: 12px;">
+          <i class="fas fa-building-circle-check"></i> قاعات حديثة ومكيفة ومجهزة للحاسب الآلي
+        </div>
+      </div>
+      <div>
+        <div class="info-icon"><i class="fas fa-phone-alt fa-2x" style="color:#1e6ea5;"></i></div>
+        <h3>📞 جوال واتساب</h3>
+        <div class="phone-numbers">
+          0502402057    |    0534921461
+        </div>
+        <p style="margin-top: 1rem;"><i class="fas fa-clock"></i> من السبت إلى الخميس 9ص - 8م</p>
+        <div class="blue-glow"><i class="fas fa-envelope"></i> alshrooqaladna@gmail.com</div>
+      </div>
+      <div>
+        <i class="fas fa-chalkboard fa-2x" style="color:#2779b0;"></i>
+        <p style="font-weight: 600;">معامل حاسب مجهزة ببرامج احترافية</p>
+        <i class="fas fa-wifi"></i> إنترنت فائق السرعة<br>
+        <i class="fas fa-headset"></i> دعم فني متواصل
+      </div>
+    </div>
+    <!-- تأكيد خاص بالتدريب المشترك -->
+    <div class="gender-unified" style="margin-top: 1.5rem; background: #d9efff; width: 100%; justify-content: center;">
+      <i class="fas fa-venus-mars fa-fw"></i> بيئة التدريب: مشترك (رجال ونساء) – قاعات منفصلة بنفس الإمكانيات والتجهيزات
+    </div>
+  </div>
+
+  <!-- شهادة الاعتماد ورقم الرخصة مع لمسة زرقاء وصور حاسب -->
+  <div style="background: #0a2e4e; border-radius: 2rem; padding: 1.6rem 2rem; color: #f0f9ff; margin-top: 1rem;">
+    <div style="display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;">
+      <i class="fas fa-scroll" style="font-size: 2.8rem; color:#ffcd7e;"></i>
+      <div>
+        <h3 style="font-weight: 800;">رخصة رقم: 49696229 | معهد الشروق الأدنى للتدريب</h3>
+        <p>معتمد من المؤسسة العامة للتدريب التقني والمهني – برامج تدريبية مطابقة للمعايير الوطنية للجودة. قاعات مجهزة بأحدث أجهزة الحاسب والملتيميديا، وتدريب مشترك يجمع بين الرجال والنساء في بيئة احترافية.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- لافتة ختامية عصرية مع صور رمزية للحاسب -->
+  <div style="display: flex; justify-content: center; gap: 1.5rem; margin: 2rem 0 1rem; flex-wrap: wrap;">
+    <div style="background:#ffffffc9; border-radius: 60px; padding: 0.4rem 1.2rem;"><i class="fas fa-computer"></i> أحدث أجهزة HP & Dell</div>
+    <div style="background:#ffffffc9; border-radius: 60px; padding: 0.4rem 1.2rem;"><i class="fas fa-person-chalkboard"></i> كوادر تدريبية محترفة</div>
+    <div style="background:#ffffffc9; border-radius: 60px; padding: 0.4rem 1.2rem;"><i class="fas fa-venus-mars"></i> تدريب مشترك رجال ونساء</div>
+  </div>
+
+  <footer>
+    <i class="fas fa-copyright"></i> 2026 معهد الشروق الأدنى للتدريب – القصيم الرس حي الملك فيصل – رقم الاعتماد 49696229 – بيئة تدريب مشترك (رجال ونساء) – جميع الحقوق محفوظة
+  </footer>
+</div>
+
+</body>
+</html>
