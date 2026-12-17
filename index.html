@@ -3,533 +3,668 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>معهد الشروق الأدنى للتدريب | تدريب مشترك - تصاميم عصرية</title>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>معهد الشروق الأدنى للتدريب | معتمد من TVTC - الرس وبريدة</title>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: {
+              950: '#042f2e',
+              900: '#064e3b',
+              800: '#065f46',
+              700: '#0f766e',
+              600: '#0d9488',
+            },
+            goldSoft: {
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#f59e0b',
+              500: '#d4a353',
+              600: '#b78628',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    body {
-      font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
-      background: linear-gradient(135deg, #eef5ff 0%, #d9e7f9 100%);
-      color: #1a2c3f;
-      line-height: 1.5;
-      position: relative;
-    }
-
-    /* خلفية ذات قاعات وأجهزة بشكل غير مباشر عبر نقشات */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
       width: 100%;
-      height: 100%;
-      background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
-      opacity: 0.05;
-      pointer-events: none;
-      z-index: 0;
+      -webkit-text-size-adjust: 100%;
     }
 
-    .container {
-      max-width: 1300px;
-      margin: 0 auto;
-      padding: 1.5rem 2rem;
-      position: relative;
-      z-index: 2;
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8faf9;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(6, 78, 59, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(212, 163, 83, 0.1) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(15, 118, 110, 0.05) 0px, transparent 55%);
+      overflow-x: hidden;
+      width: 100%;
+      margin: 0;
+      color: #1e293b;
+      font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
     }
 
-    /* شريط الاعتماد بلون أزرق مميز */
-    .accreditation-bar {
-      background: #0a2540;
-      color: #ebf4ff;
-      padding: 0.7rem 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-      border-bottom: 4px solid #3b82f6;
-      backdrop-filter: blur(2px);
-      border-radius: 0 0 28px 28px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    /* خطوط مرنة متوازنة على الجوال والكمبيوتر */
+    .fluid-h1 {
+      font-size: clamp(1.75rem, 1.2rem + 2.8vw, 3.6rem);
+      line-height: 1.25;
+    }
+    .fluid-h2 {
+      font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.2rem);
+      line-height: 1.3;
+    }
+    .fluid-lead {
+      font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.2rem);
+      line-height: 1.75;
     }
 
-    .license-number {
-      background: rgba(59, 130, 246, 0.2);
-      padding: 0.3rem 1.2rem;
-      border-radius: 60px;
-      font-weight: 700;
-      border: 1px solid #3b82f680;
+    /* بطاقات فاخرة بظلال وحدود ناعمة */
+    .luxury-card {
+      background: #ffffff;
+      border: 1px solid rgba(6, 78, 59, 0.09);
+      box-shadow: 0 12px 30px -10px rgba(4, 47, 46, 0.1), 0 4px 10px -4px rgba(212, 163, 83, 0.08);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .accred-logo i {
-      color: #60a5fa;
-      font-size: 1.4rem;
+    .luxury-dark {
+      background: linear-gradient(135deg, #042f2e 0%, #064e3b 55%, #0f766e 100%);
+      border: 1px solid rgba(212, 163, 83, 0.35);
+      box-shadow: 0 20px 40px -12px rgba(4, 47, 46, 0.32);
     }
 
-    /* Hero مع لمسات زرقاء وصور أيقونات حاسب + تدريب مشترك */
-    .hero {
-      background: linear-gradient(115deg, #ffffff 0%, #f0f7ff 100%);
-      border-radius: 2rem;
-      padding: 2rem 2.5rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 25px 40px -14px rgba(0, 30, 60, 0.2);
-      border: 1px solid #bbd7fb;
-      backdrop-filter: blur(2px);
-      position: relative;
-      overflow: hidden;
+    @media (hover: hover) and (pointer: fine) {
+      .luxury-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 42px -12px rgba(4, 47, 46, 0.16), 0 8px 18px -6px rgba(212, 163, 83, 0.14);
+      }
     }
 
-    .hero::after {
-      content: "🖥️💻";
-      font-size: 130px;
-      opacity: 0.04;
-      position: absolute;
-      bottom: -20px;
-      left: -20px;
-      font-family: monospace;
-      pointer-events: none;
-      transform: rotate(-10deg);
-    }
-
-    .hero h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      background: linear-gradient(130deg, #0f3b5f, #1e6fa8, #2b8bcb);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      margin-bottom: 0.75rem;
-    }
-
-    .mixed-training-badge {
-      background: linear-gradient(125deg, #1e4b6e, #0f6090);
-      color: white;
-      padding: 0.6rem 1.5rem;
-      border-radius: 60px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.1rem;
-      margin: 0.8rem 0 0.2rem;
-      box-shadow: 0 6px 14px rgba(0, 100, 200, 0.2);
-      border: 1px solid #7fb9ff;
-    }
-    .mixed-training-badge i {
-      font-size: 1.4rem;
-    }
-
-    .badge-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 1rem 0 0.2rem;
-    }
-
-    .badge {
-      background: #e3f0ff;
-      padding: 0.4rem 1.3rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: #0b4f7c;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
-    }
-
-    .badge i {
-      margin-left: 0.5rem;
-      color: #3b82f6;
-    }
-
-    /* شبكة الدورات مع صور بلون أزرق */
+    /* شبكات مرنة تتحول بسلاسة لعمود واحد على الجوال */
     .courses-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 2rem;
-      margin: 2.5rem 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
     }
 
-    .course-card {
-      background: #ffffff;
-      border-radius: 2rem;
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.3s;
-      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.25);
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
     }
 
-    .course-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 34px 48px -18px #1e3a8a30;
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
     }
 
-    .card-header {
-      padding: 1.5rem 1.8rem;
-      background: #fbfeff;
-      border-bottom: 2px solid #cde3fe;
+    @media (max-width: 1024px) {
+      .courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    .card-header h2 {
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: #155b8c;
-      display: flex;
+    @media (max-width: 767px) {
+      .courses-grid,
+      .branches-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .page-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+      }
+      .card-pad {
+        padding: 1.25rem !important;
+      }
+      .hero-pad {
+        padding: 1.5rem 1.25rem !important;
+      }
+    }
+
+    /* أزرار التصفية المريحة للمس */
+    .filter-btn {
+      min-height: 44px;
+      touch-action: manipulation;
+      display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
+      justify-content: center;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #042f2e 0%, #064e3b 100%);
+      color: #fef3c7;
+      border-color: #042f2e;
+      box-shadow: 0 8px 18px -4px rgba(6, 78, 59, 0.35);
     }
 
-    .duration {
-      display: inline-block;
-      background: #d9efff;
-      color: #0c6291;
-      padding: 0.25rem 1rem;
-      border-radius: 40px;
-      font-weight: 800;
-      margin-top: 0.7rem;
-    }
-
-    .hours-badge {
-      background: #c7e2fc;
-      display: inline-block;
-      padding: 0.2rem 1.2rem;
-      border-radius: 30px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-right: 0.6rem;
-    }
-
-    .card-body {
-      padding: 1.5rem 1.8rem;
-    }
-
-    .topic-list li {
-      margin-bottom: 10px;
-      list-style: none;
-      display: flex;
-      align-items: center;
-    }
-    .topic-list li i {
-      color: #2b6eaf;
-      width: 1.8rem;
-    }
-
-    .gallery-badge {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #eef4fe;
-      padding: 0.5rem 1rem;
-      border-radius: 60px;
-      width: fit-content;
-      margin-top: 12px;
-    }
-
-    .dev-card {
-      background: linear-gradient(145deg, #ffffff, #f4fafe);
-      border-right: 5px solid #3b82f6;
-    }
-
-    .special-feature {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin: 1rem 0;
-    }
-
-    .feature-tag {
-      background: #e6f0ff;
-      border-radius: 60px;
-      padding: 0.3rem 1rem;
-      font-weight: 700;
-      font-size: 0.75rem;
-      color: #0460a4;
-    }
-
-    /* قسم صور القاعات والحاسب */
-    .room-showcase {
-      background: linear-gradient(115deg, #eaf5ff, #ffffff);
-      border-radius: 1.8rem;
-      padding: 1rem 1.5rem;
-      margin: 1rem 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-      justify-content: space-between;
-      border: 1px solid #bbdcfe;
-    }
-
-    .room-icon {
-      font-size: 2.8rem;
-      color: #1f6aa5;
-      background: #ffffffc9;
-      border-radius: 30px;
-      padding: 0.2rem;
-    }
-
-    .info-section {
-      background: #ffffffea;
-      backdrop-filter: blur(6px);
-      border-radius: 2rem;
-      padding: 2rem;
-      margin: 2rem 0;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
-      border: 1px solid #9ac4f0;
-    }
-
-    .phone-numbers {
-      background: #eaf2fc;
-      display: inline-block;
-      padding: 0.3rem 1rem;
-      border-radius: 50px;
-      font-family: monospace;
-      font-weight: 800;
+    /* منع انقطاع أو خروج الأرقام والبريد الإلكتروني */
+    .ltr-safe {
       direction: ltr;
-    }
-
-    .blue-glow {
-      background: #1669a5;
-      color: white;
-      padding: 0.3rem 1rem;
-      border-radius: 30px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      color: #345a79;
-      border-top: 1px solid #bfdbfe;
-    }
-
-    @media (max-width: 700px) {
-      .hero h1 { font-size: 1.8rem; }
-      .container { padding: 1rem; }
-      .mixed-training-badge { font-size: 0.9rem; }
-    }
-
-    .gender-unified {
-      background: #ecf8ff;
-      padding: 0.8rem 1.5rem;
-      border-radius: 50px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
+      unicode-bidi: embed;
+      word-break: break-word;
     }
   </style>
 </head>
-<body>
+<body class="antialiased">
 
-<div class="accreditation-bar">
-  <div class="accred-logo">
-    <i class="fas fa-university"></i>
-    <span>معتمد من المؤسسة العامة للتدريب التقني والمهني (TVTC)</span>
-  </div>
-  <div class="license-number">
-    <i class="fas fa-id-card"></i> رخصة رقم : 49696229
-  </div>
-</div>
-
-<div class="container">
-  
-  <!-- Hero مع عبارة التدريب مشترك رجال ونساء بارزة -->
-  <div class="hero">
-    <h1><i class="fas fa-microchip"></i> معهد الشروق الأدنى للتدريب</h1>
-    <!-- ⭐ العبارة الرئيسية المطلوبة : تدريب مشترك رجال ونساء بشكل عصري -->
-    <div class="mixed-training-badge">
-      <i class="fas fa-user-friends"></i> 
-      <span>التدريب مشترك (رجال ونساء)</span>
-      <i class="fas fa-venus-mars"></i>
-    </div>
-    <div class="badge-wrapper">
-      <span class="badge"><i class="fas fa-desktop"></i> أحدث قاعات تدريبية</span>
-      <span class="badge"><i class="fas fa-chalkboard"></i> معامل حاسب متطورة</span>
-      <span class="badge"><i class="fas fa-user-graduate"></i> مدربون معتمدون</span>
-    </div>
-    <p style="margin-top: 1rem; font-size: 1.05rem; color: #226697;">دورات تقنية معتمدة – بيئة تدريب عصرية بأحدث الوسائط والتقنيات – بيئة مناسبة للجنسين</p>
-    <div class="gallery-badge">
-      <i class="fas fa-laptop-code fa-2x"></i>
-      <span>معامل حاسب آلي مجهزة بالكامل | قاعات تدريب تفاعلية</span>
-      <i class="fas fa-chalkboard-user fa-2x"></i>
-    </div>
-  </div>
-
-  <!-- شبكة الدورات مع أيقونات حاسوب وقاعات -->
-  <div class="courses-grid">
-    <!-- دورة 6 أشهر -->
-    <div class="course-card">
-      <div class="card-header">
-        <h2><i class="fas fa-keyboard"></i> إدخال بيانات ومعالجة نصوص</h2>
-        <div><span class="duration"><i class="far fa-calendar-alt"></i> 6 أشهر</span></div>
-        <div><span class="hours-badge"><i class="fas fa-hourglass-start"></i> 240 ساعة تدريبية</span></div>
+  <!-- 1. شريط الاعتماد العلوي -->
+  <header class="bg-emeraldDeep-950 text-emerald-50 border-b-2 border-goldSoft-500 sticky top-0 z-50 shadow-lg w-full">
+    <div class="page-container max-w-7xl mx-auto px-6 py-2.5 flex flex-col md:flex-row justify-between items-center gap-2 text-center md:text-right">
+      <div class="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold leading-snug">
+        <i class="fas fa-award text-goldSoft-400 text-base shrink-0"></i>
+        <span>معتمد من المؤسسة العامة للتدريب التقني والمهني <span class="text-goldSoft-300 font-bold">(TVTC)</span></span>
       </div>
-      <div class="card-body">
-        <ul class="topic-list">
-          <li><i class="fas fa-tachometer-alt"></i> برنامج سرعة الطباعة باللمس</li>
-          <li><i class="fas fa-file-word"></i> برنامج محرر النصوص وورد (Word)</li>
-          <li><i class="fas fa-table"></i> برنامج الجداول الحسابية إكسل (Excel)</li>
-          <li><i class="fas fa-desktop"></i> نظري عن نظام ويندوز</li>
-        </ul>
-        <div class="room-showcase">
-          <i class="fas fa-computer room-icon"></i>
-          <span>تدريب على أحدث أجهزة الحاسب الآلي + قاعات متخصصة للرجال والنساء</span>
+      <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 bg-emeraldDeep-900/90 border border-goldSoft-500/45 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-goldSoft-200 max-w-full">
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fas fa-id-card text-goldSoft-400"></i>
+          رخصة الرس: <span class="ltr-safe text-white">49696229</span>
+        </span>
+        <span class="text-goldSoft-500/60 hidden sm:inline">|</span>
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          رخصة بريدة: <span class="ltr-safe text-white">46963225</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="page-container max-w-7xl mx-auto px-6 py-6 sm:py-10 space-y-10 sm:space-y-14 w-full">
+
+    <!-- 2. القسم الرئيسي (Hero Section) -->
+    <section class="hero-pad relative overflow-hidden rounded-3xl luxury-dark text-white p-8 sm:p-12 lg:p-14">
+      <!-- زخارف خلفية ناعمة وغير متداخلة -->
+      <div class="absolute -top-24 -left-24 w-64 h-64 bg-goldSoft-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-emeraldDeep-600/25 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-6 left-10 opacity-10 pointer-events-none hidden lg:block">
+        <i class="fas fa-laptop-code text-[170px] text-goldSoft-200"></i>
+      </div>
+
+      <div class="relative z-10 max-w-4xl space-y-5 sm:space-y-6">
+        <!-- شارة التدريب المشترك -->
+        <div class="inline-flex flex-wrap items-center gap-2 bg-gradient-to-l from-goldSoft-500/25 to-emeraldDeep-900/70 border border-goldSoft-400/60 text-goldSoft-100 px-4 py-2 rounded-2xl sm:rounded-full text-xs sm:text-base font-bold shadow-sm">
+          <i class="fas fa-user-friends text-goldSoft-300 shrink-0"></i>
+          <span>التدريب مشترك (رجال ونساء) في قاعات منفصلة بنفس التجهيزات</span>
+          <i class="fas fa-venus-mars text-goldSoft-300 shrink-0"></i>
+        </div>
+
+        <!-- اسم المعهد -->
+        <h1 class="fluid-h1 font-black tracking-tight">
+          معهد <span class="text-transparent bg-clip-text bg-gradient-to-l from-goldSoft-300 via-goldSoft-200 to-goldSoft-100">الشروق الأدنى</span> للتدريب
+        </h1>
+
+        <!-- وصف قصير -->
+        <p class="fluid-lead text-emerald-50/90 font-medium max-w-3xl">
+          دورات تقنية وتطويرية معتمدة وفق أعلى معايير الجودة – بيئة تدريب عصرية بأحدث الوسائط والتقنيات ومناسبة للجنسين.
+        </p>
+
+        <!-- شارات المزايا -->
+        <div class="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
+          <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+            <i class="fas fa-chalkboard text-goldSoft-300"></i> أحدث قاعات تدريبية
+          </span>
+          <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+            <i class="fas fa-desktop text-goldSoft-300"></i> معامل حاسب متطورة
+          </span>
+          <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+            <i class="fas fa-user-graduate text-goldSoft-300"></i> مدربون معتمدون
+          </span>
+        </div>
+
+        <!-- شارة المعامل -->
+        <div class="inline-flex flex-wrap items-center gap-2.5 bg-emeraldDeep-950/65 border border-goldSoft-500/40 px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-goldSoft-100 font-semibold">
+          <i class="fas fa-microchip text-goldSoft-400"></i>
+          <span>معامل حاسب آلي مجهزة بالكامل | قاعات تدريب تفاعلية حديثة</span>
+        </div>
+
+        <!-- أزرار الانتقال السريع -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a href="#courses" class="inline-flex items-center justify-center gap-2 bg-gradient-to-l from-goldSoft-500 to-goldSoft-400 hover:from-goldSoft-400 hover:to-goldSoft-300 text-emeraldDeep-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition min-h-[48px]">
+            <i class="fas fa-layer-group"></i> استعرض الدورات التدريبية
+          </a>
+          <a href="#branches" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-6 py-3.5 rounded-2xl transition min-h-[48px]">
+            <i class="fas fa-location-dot text-goldSoft-300"></i> فروعنا ووسائل التواصل
+          </a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- دورة 3 أشهر -->
-    <div class="course-card">
-      <div class="card-header">
-        <h2><i class="fas fa-building"></i> استخدام الحاسب في الأعمال المكتبية</h2>
-        <div><span class="duration"><i class="far fa-calendar-alt"></i> 3 أشهر</span></div>
-        <div><span class="hours-badge"><i class="fas fa-clock"></i> 120 ساعة</span></div>
-      </div>
-      <div class="card-body">
-        <ul class="topic-list">
-          <li><i class="fas fa-file-word"></i> محرر النصوص وورد</li>
-          <li><i class="fas fa-table"></i> الجداول الحسابية إكسل</li>
-          <li><i class="fas fa-chart-line"></i> العروض التقديمية بوربوينت</li>
-          <li><i class="fas fa-desktop"></i> نظري ويندوز</li>
-        </ul>
-        <div class="room-showcase">
-          <i class="fas fa-projector room-icon"></i>
-          <span>معامل حاسب متكاملة ، شاشات تفاعلية، بيئة تدريب مشترك</span>
+    <!-- 3. قسم الدورات التأهيلية والتطويرية -->
+    <section id="courses" class="space-y-6 sm:space-y-8 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-emeraldDeep-900/10 pb-4">
+        <div>
+          <span class="text-goldSoft-600 font-bold text-xs sm:text-sm flex items-center gap-2">
+            <i class="fas fa-sparkles"></i> برامجنا التدريبية المعتمدة
+          </span>
+          <h2 class="fluid-h2 font-black text-emeraldDeep-950 mt-1">الدورات التأهيلية والتطويرية</h2>
+        </div>
+
+        <!-- أزرار التصفية التفاعلية -->
+        <div class="flex flex-wrap gap-2 w-full md:w-auto">
+          <button type="button" onclick="filterCourses('all', this)" class="filter-btn active flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-emeraldDeep-900/15 bg-white text-emeraldDeep-900">
+            الكل (6)
+          </button>
+          <button type="button" onclick="filterCourses('qualifying', this)" class="filter-btn flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-emeraldDeep-900/15 bg-white text-emeraldDeep-900">
+            الدورات التأهيلية (2)
+          </button>
+          <button type="button" onclick="filterCourses('dev', this)" class="filter-btn flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-emeraldDeep-900/15 bg-white text-emeraldDeep-900">
+            الدورات التطويرية (4)
+          </button>
         </div>
       </div>
-    </div>
 
-    <!-- دورة تطويرية شهر -->
-    <div class="course-card dev-card">
-      <div class="card-header">
-        <h2><i class="fas fa-charging-station"></i> دورات تطويرية شهر</h2>
-        <div><span class="duration"><i class="fas fa-calendar-week"></i> مدة شهر (مكثفة)</span></div>
+      <!-- شبكة البطاقات (6 دورات متناسقة) -->
+      <div class="courses-grid">
+
+        <!-- 1. إدخال بيانات ومعالجة نصوص -->
+        <article data-category="qualifying" class="course-card luxury-card rounded-3xl overflow-hidden flex flex-col border-t-4 border-t-emeraldDeep-700">
+          <div class="card-pad p-6 bg-gradient-to-l from-emeraldDeep-950 to-emeraldDeep-800 text-white">
+            <div class="flex justify-between items-start gap-2">
+              <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-goldSoft-300 text-xl shrink-0">
+                <i class="fas fa-keyboard"></i>
+              </div>
+              <span class="bg-goldSoft-500/20 border border-goldSoft-400/50 text-goldSoft-100 text-xs font-bold px-3 py-1 rounded-full">دورة تأهيلية</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-4 leading-snug">إدخال بيانات ومعالجة نصوص</h3>
+            <div class="flex flex-wrap gap-2 mt-3.5">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-bold">
+                <i class="far fa-calendar-alt text-goldSoft-300"></i> 6 أشهر
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-bold">
+                <i class="fas fa-hourglass-half text-goldSoft-300"></i> 240 ساعة تدريبية
+              </span>
+            </div>
+          </div>
+          <div class="card-pad p-6 flex-1 flex flex-col justify-between gap-5">
+            <ul class="space-y-2.5 text-slate-700 font-medium text-sm sm:text-base">
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emeraldDeep-700 mt-1 shrink-0"></i><span>سرعة الطباعة باللمس</span></li>
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emeraldDeep-700 mt-1 shrink-0"></i><span>محرر النصوص وورد (Word)</span></li>
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emeraldDeep-700 mt-1 shrink-0"></i><span>الجداول الحسابية إكسل (Excel)</span></li>
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emeraldDeep-700 mt-1 shrink-0"></i><span>نظري عن نظام ويندوز</span></li>
+            </ul>
+            <div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-emeraldDeep-900">
+              <i class="fas fa-desktop text-goldSoft-500"></i> تدريب عملي على أحدث أجهزة الحاسب
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. استخدام الحاسب في الأعمال المكتبية -->
+        <article data-category="qualifying" class="course-card luxury-card rounded-3xl overflow-hidden flex flex-col border-t-4 border-t-emeraldDeep-700">
+          <div class="card-pad p-6 bg-gradient-to-l from-emeraldDeep-950 to-emeraldDeep-800 text-white">
+            <div class="flex justify-between items-start gap-2">
+              <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-goldSoft-300 text-xl shrink-0">
+                <i class="fas fa-briefcase"></i>
+              </div>
+              <span class="bg-goldSoft-500/20 border border-goldSoft-400/50 text-goldSoft-100 text-xs font-bold px-3 py-1 rounded-full">دورة تأهيلية</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-4 leading-snug">استخدام الحاسب في الأعمال المكتبية</h3>
+            <div class="flex flex-wrap gap-2 mt-3.5">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-bold">
+                <i class="far fa-calendar-alt text-goldSoft-300"></i> 3 أشهر
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-bold">
+                <i class="fas fa-clock text-goldSoft-300"></i> 120 ساعة تدريبية
+              </span>
+            </div>
+          </div>
+          <div class="card-pad p-6 flex-1 flex flex-col justify-between gap-5">
+            <ul class="space-y-2.5 text-slate-700 font-medium text-sm sm:text-base">
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emeraldDeep-700 mt-1 shrink-0"></i><span>وورد</span></li>
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emeraldDeep-700 mt-1 shrink-0"></i><span>إكسل</span></li>
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emeraldDeep-700 mt-1 shrink-0"></i><span>بوربوينت</span></li>
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emeraldDeep-700 mt-1 shrink-0"></i><span>نظري ويندوز</span></li>
+            </ul>
+            <div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-emeraldDeep-900">
+              <i class="fas fa-chalkboard-user text-goldSoft-500"></i> معامل متكاملة وشاشات تفاعلية
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. دورة تطويرية شهر (مكثفة) -->
+        <article data-category="dev" class="course-card luxury-card rounded-3xl overflow-hidden flex flex-col border-t-4 border-t-goldSoft-500">
+          <div class="card-pad p-6 bg-gradient-to-l from-emeraldDeep-900 to-emeraldDeep-700 text-white">
+            <div class="flex justify-between items-start gap-2">
+              <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-goldSoft-300 text-xl shrink-0">
+                <i class="fas fa-database"></i>
+              </div>
+              <span class="bg-white/15 border border-white/30 text-white text-xs font-bold px-3 py-1 rounded-full">دورة تطويرية</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-4 leading-snug">دورة تطويرية شهر</h3>
+            <div class="flex flex-wrap gap-2 mt-3.5">
+              <span class="inline-flex items-center gap-1.5 bg-goldSoft-500/25 border border-goldSoft-300/50 text-goldSoft-100 px-3 py-1 rounded-full text-xs font-bold">
+                <i class="fas fa-calendar-week text-goldSoft-300"></i> مدة شهر (مكثفة)
+              </span>
+            </div>
+          </div>
+          <div class="card-pad p-6 flex-1 flex flex-col justify-between gap-5">
+            <ul class="space-y-2.5 text-slate-700 font-medium text-sm sm:text-base">
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-goldSoft-500 mt-1 shrink-0"></i><span>وورد + سرعة الطباعة</span></li>
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-goldSoft-500 mt-1 shrink-0"></i><span>قواعد بيانات أكسس (Access)</span></li>
+              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-goldSoft-500 mt-1 shrink-0"></i><span>التدريب على أحدث الوسائل التقنية</span></li>
+            </ul>
+            <div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-emeraldDeep-900">
+              <i class="fas fa-users text-goldSoft-500"></i> قاعات منفصلة ومجهزة للرجال والنساء
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. دورة تطويرية في الأمن السيبراني -->
+        <article data-category="dev" class="course-card luxury-card rounded-3xl overflow-hidden flex flex-col border-t-4 border-t-goldSoft-400">
+          <div class="card-pad p-6 bg-gradient-to-br from-emeraldDeep-950 via-emeraldDeep-900 to-emeraldDeep-700 text-white">
+            <div class="flex justify-between items-start gap-2">
+              <div class="w-12 h-12 rounded-2xl bg-goldSoft-400/20 border border-goldSoft-400/50 flex items-center justify-center text-goldSoft-300 text-xl shrink-0">
+                <i class="fas fa-shield-halved"></i>
+              </div>
+              <span class="bg-goldSoft-400 text-emeraldDeep-950 text-xs font-black px-3 py-1 rounded-full shadow-sm">
+                <i class="fas fa-star"></i> جديد • تطويرية
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-4 leading-snug">دورة تطويرية في الأمن السيبراني</h3>
+            <div class="flex flex-wrap gap-2 mt-3.5">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 border border-goldSoft-400/40 px-3 py-1 rounded-full text-xs font-bold text-goldSoft-100">
+                <i class="far fa-clock text-goldSoft-300"></i> 10 أيام
+              </span>
+            </div>
+          </div>
+          <div class="card-pad p-6 flex-1 flex flex-col justify-between gap-4">
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+              برنامج تطويري مركز لتعزيز مهارات الحماية الرقمية وأمن المعلومات واكتشاف المخاطر والتهديدات السيبرانية الحديثة.
+            </p>
+            <div class="pt-4 border-t border-goldSoft-100 flex items-center justify-between text-xs font-bold text-emeraldDeep-900">
+              <span><i class="fas fa-certificate text-goldSoft-500 ml-1"></i> شهادة معتمدة</span>
+              <span class="bg-emerald-50 text-emeraldDeep-800 px-2.5 py-1 rounded-lg">تطبيق عملي</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. دورة تطويرية في أساسيات الذكاء الاصطناعي -->
+        <article data-category="dev" class="course-card luxury-card rounded-3xl overflow-hidden flex flex-col border-t-4 border-t-goldSoft-400">
+          <div class="card-pad p-6 bg-gradient-to-br from-emeraldDeep-950 via-emeraldDeep-900 to-emeraldDeep-700 text-white">
+            <div class="flex justify-between items-start gap-2">
+              <div class="w-12 h-12 rounded-2xl bg-goldSoft-400/20 border border-goldSoft-400/50 flex items-center justify-center text-goldSoft-300 text-xl shrink-0">
+                <i class="fas fa-brain"></i>
+              </div>
+              <span class="bg-goldSoft-400 text-emeraldDeep-950 text-xs font-black px-3 py-1 rounded-full shadow-sm">
+                <i class="fas fa-star"></i> جديد • تطويرية
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-4 leading-snug">دورة تطويرية في أساسيات الذكاء الاصطناعي</h3>
+            <div class="flex flex-wrap gap-2 mt-3.5">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 border border-goldSoft-400/40 px-3 py-1 rounded-full text-xs font-bold text-goldSoft-100">
+                <i class="far fa-calendar-alt text-goldSoft-300"></i> شهر
+              </span>
+            </div>
+          </div>
+          <div class="card-pad p-6 flex-1 flex flex-col justify-between gap-4">
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+              مدخل شامل وتطبيقي لمفاهيم الذكاء الاصطناعي وأدواته المعاصرة وكيفية توظيفها بفعالية في رفع الإنتاجية والأعمال.
+            </p>
+            <div class="pt-4 border-t border-goldSoft-100 flex items-center justify-between text-xs font-bold text-emeraldDeep-900">
+              <span><i class="fas fa-certificate text-goldSoft-500 ml-1"></i> شهادة معتمدة</span>
+              <span class="bg-emerald-50 text-emeraldDeep-800 px-2.5 py-1 rounded-lg">مناهج حديثة</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. دورة تطويرية في مهارة تصميم أنظمة ذكاء اصطناعي -->
+        <article data-category="dev" class="course-card luxury-card rounded-3xl overflow-hidden flex flex-col border-t-4 border-t-goldSoft-400">
+          <div class="card-pad p-6 bg-gradient-to-br from-emeraldDeep-950 via-emeraldDeep-900 to-emeraldDeep-700 text-white">
+            <div class="flex justify-between items-start gap-2">
+              <div class="w-12 h-12 rounded-2xl bg-goldSoft-400/20 border border-goldSoft-400/50 flex items-center justify-center text-goldSoft-300 text-xl shrink-0">
+                <i class="fas fa-robot"></i>
+              </div>
+              <span class="bg-goldSoft-400 text-emeraldDeep-950 text-xs font-black px-3 py-1 rounded-full shadow-sm">
+                <i class="fas fa-star"></i> جديد • تطويرية
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-4 leading-snug">دورة تطويرية في مهارة تصميم أنظمة ذكاء اصطناعي</h3>
+            <div class="flex flex-wrap gap-2 mt-3.5">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 border border-goldSoft-400/40 px-3 py-1 rounded-full text-xs font-bold text-goldSoft-100">
+                <i class="far fa-clock text-goldSoft-300"></i> 10 أيام
+              </span>
+            </div>
+          </div>
+          <div class="card-pad p-6 flex-1 flex flex-col justify-between gap-4">
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+              دورة متقدمة تركز على بناء وتصميم حلول وأنظمة ذكاء اصطناعي ذكية وعملية تلبي احتياجات سوق العمل التقني.
+            </p>
+            <div class="pt-4 border-t border-goldSoft-100 flex items-center justify-between text-xs font-bold text-emeraldDeep-900">
+              <span><i class="fas fa-certificate text-goldSoft-500 ml-1"></i> شهادة معتمدة</span>
+              <span class="bg-emerald-50 text-emeraldDeep-800 px-2.5 py-1 rounded-lg">مشاريع تطبيقية</span>
+            </div>
+          </div>
+        </article>
+
       </div>
-      <div class="card-body">
-        <ul class="topic-list">
-          <li><i class="fas fa-keyboard"></i> وورد + سرعة الطباعة</li>
-          <li><i class="fas fa-database"></i> قواعد بيانات أكسس (Access)</li>
-          <li><i class="fas fa-microchip"></i> التدريب على أحدث الوسائل التقنية</li>
-        </ul>
-        <div class="special-feature">
-          <span class="feature-tag"><i class="fas fa-chalkboard-user"></i> نخبة من المدربين</span>
-          <span class="feature-tag"><i class="fas fa-laptop"></i> أحدث المختبرات</span>
+    </section>
+
+    <!-- 4. قسم القاعات والمعامل العصرية -->
+    <section class="card-pad luxury-card rounded-3xl p-6 sm:p-10">
+      <div class="text-center max-w-2xl mx-auto mb-7 space-y-2">
+        <span class="text-goldSoft-600 font-bold text-xs sm:text-sm">تجهيزات تقنية متكاملة</span>
+        <h2 class="fluid-h2 font-black text-emeraldDeep-950">قاعات تدريب عصرية ومعامل حاسب آلي</h2>
+        <p class="text-slate-600 text-sm sm:text-base">بيئة تعليمية محفزة ومكيفة مخصصة للتدريب المشترك (رجال ونساء) في قاعات منفصلة براحة تامة.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="bg-[#f8faf9] rounded-2xl p-5 border border-emeraldDeep-900/10 text-center space-y-2.5">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emeraldDeep-900 text-goldSoft-300 flex items-center justify-center text-2xl shadow-sm">
+            <i class="fas fa-computer"></i>
+          </div>
+          <h3 class="font-extrabold text-emeraldDeep-950 text-base">أحدث أجهزة HP &amp; Dell</h3>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">معامل حاسب مجهزة بأحدث الأجهزة والبرامج الاحترافية المعتمدة.</p>
         </div>
-        <div style="background:#d9edff; border-radius: 1rem; padding: 0.8rem; margin-top: 12px;">
-          <i class="fas fa-users"></i> تدريب مشترك (رجال ونساء) في قاعات منفصلة ومتكاملة
+
+        <div class="bg-[#f8faf9] rounded-2xl p-5 border border-emeraldDeep-900/10 text-center space-y-2.5">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-goldSoft-100 text-goldSoft-600 flex items-center justify-center text-2xl shadow-sm">
+            <i class="fas fa-chalkboard"></i>
+          </div>
+          <h3 class="font-extrabold text-emeraldDeep-950 text-base">شاشات تفاعلية</h3>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">أحدث وسائل العرض والتدريب التفاعلي لضمان أقصى استفادة علمية.</p>
+        </div>
+
+        <div class="bg-[#f8faf9] rounded-2xl p-5 border border-emeraldDeep-900/10 text-center space-y-2.5">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emeraldDeep-900 text-goldSoft-300 flex items-center justify-center text-2xl shadow-sm">
+            <i class="fas fa-wifi"></i>
+          </div>
+          <h3 class="font-extrabold text-emeraldDeep-950 text-base">إنترنت فائق السرعة</h3>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">تغطية إنترنت عالية السرعة في جميع القاعات والمعامل التدريبية.</p>
+        </div>
+
+        <div class="bg-[#f8faf9] rounded-2xl p-5 border border-emeraldDeep-900/10 text-center space-y-2.5">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-goldSoft-100 text-goldSoft-600 flex items-center justify-center text-2xl shadow-sm">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3 class="font-extrabold text-emeraldDeep-950 text-base">دعم فني متواصل</h3>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">فريق دعم فني وإشرافي متواجد لمساندة المتدربين طوال فترة الدورة.</p>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- قسم الصور التفصيلي للقاعات وبيئة الحاسب (إضافة أيقونات قاعات وحاسوب) -->
-  <div style="background: linear-gradient(125deg, #cae3ff, #e3f0ff); border-radius: 2rem; padding: 1.8rem; margin: 1rem 0 2rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
-    <div style="display: flex; gap: 1rem; align-items: center;">
-      <i class="fas fa-display fa-3x" style="color:#135b8d;"></i>
-      <div>
-        <h3 style="color:#0b4f76;"><i class="fas fa-camera"></i> قاعات تدريب عصرية ومعامل حاسب آلي</h3>
-        <p>أحدث أجهزة الحاسب، شاشات تفاعلية، إنترنت فائق السرعة، مخصصة للتدريب المشترك براحة تامة.</p>
+    <!-- 5. فرعا المعهد ووسائل التواصل -->
+    <section id="branches" class="space-y-6 sm:space-y-8 scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-goldSoft-600 font-bold text-xs sm:text-sm">نسعد بخدمتكم في فرعينا</span>
+        <h2 class="fluid-h2 font-black text-emeraldDeep-950">مواقع المعهد ووسائل التواصل</h2>
       </div>
-    </div>
-    <div>
-      <i class="fas fa-chalkboard-user fa-3x" style="color:#206694;"></i>
-      <i class="fas fa-people-arrows fa-2x" style="margin-right: 12px;"></i>
-    </div>
-  </div>
 
-  <!-- تفاصيل إضافية مع تركيز على التدريب المشترك وصور الحاسب -->
-  <div class="info-section">
-    <h3 style="font-size: 1.6rem; font-weight: 800; color: #1f6192;"><i class="fas fa-cogs"></i> تفاصيل الدورات المتقدمة وبيئة تدريب مشترك</h3>
-    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.2rem;">
-      <div style="flex:1; background:#f7fcff; border-radius: 1.4rem; padding: 1rem; border: 1px solid #bbdef5;">
-        <i class="fas fa-hourglass-half fa-2x" style="color:#2b6eaf;"></i>
-        <h4>دورة إدخال بيانات (240 ساعة)</h4>
-        <p>سرعة الطباعة، وورد، إكسل، مع عمليات محاكاة حقيقية. تتوفر قاعات منفصلة للرجال والنساء بنفس المواصفات.</p>
-        <div><i class="fas fa-computer"></i> أحدث أجهزة الحاسب في جميع القاعات</div>
-      </div>
-      <div style="flex:1; background:#f7fcff; border-radius: 1.4rem; padding: 1rem; border: 1px solid #bbdef5;">
-        <i class="fas fa-laptop-house fa-2x" style="color:#2b6eaf;"></i>
-        <h4>الحاسب في الأعمال المكتبية (120 ساعة)</h4>
-        <p>مايكروسوفت أوفيس مع تطبيقات مكتبية. بيئة تدريب مشترك حيث يتلقى الجميع تدريباً احترافياً.</p>
-      </div>
-      <div style="flex:1; background:#ecf5fe; border-radius: 1.4rem; padding: 1rem; border: 1px solid #86bcfa;">
-        <i class="fas fa-chart-simple fa-2x" style="color:#e68a2e;"></i>
-        <h4>الدورة التطويرية الشهرية (مكثفة)</h4>
-        <p>أكسس، وورد متقدم، قواعد بيانات - التدريب مختلط بمحاضرات تفاعلية وأجهزة محاكاة حديثة.</p>
-      </div>
-    </div>
-    <!-- لافتة إضافية تؤكد التدريب المشترك -->
-    <div style="margin-top: 1.8rem; background: #ccE2ff; border-radius: 2rem; padding: 0.8rem 1.5rem; display: flex; align-items: center; gap: 0.8rem;">
-      <i class="fas fa-people-arrows fa-2x" style="color:#0055a4;"></i>
-      <span style="font-weight: 800;">✔ بيئة محترمة ومناسبة للتدريب المشترك (رجال ونساء) تحت إشراف كفاءات متخصصة</span>
-    </div>
-  </div>
+      <div class="branches-grid">
+        <!-- فرع الرس -->
+        <div class="card-pad luxury-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-emeraldDeep-700 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xl sm:text-2xl font-black text-emeraldDeep-950 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-emeraldDeep-900 text-goldSoft-300 flex items-center justify-center text-lg shrink-0">
+                <i class="fas fa-location-dot"></i>
+              </span>
+              فرع الرس
+            </h3>
+            <span class="bg-emerald-50 text-emeraldDeep-800 border border-emerald-200/60 text-xs font-bold px-3 py-1 rounded-full">الفرع الرئيسي</span>
+          </div>
 
-  <!-- الموقع ووسائل الاتصال مع الإشارة لبيئة مشتركة وصور قاعات -->
-  <div class="info-section" style="background: linear-gradient(145deg, #f3f9ff, #eef4fc);">
-    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
-      <div>
-        <div class="info-icon"><i class="fas fa-location-dot fa-2x" style="color:#1e6ea5;"></i></div>
-        <h3><i class="fas fa-map"></i> موقع المعهد</h3>
-        <p><strong>📍 القصيم - الرس – حي الملك فيصل</strong></p>
-        <div class="room-showcase" style="background:#e1efff; margin-top: 12px;">
-          <i class="fas fa-building-circle-check"></i> قاعات حديثة ومكيفة ومجهزة للحاسب الآلي
+          <p class="text-slate-700 font-bold text-sm sm:text-base flex items-start gap-2">
+            <i class="fas fa-map-pin text-goldSoft-500 mt-1 shrink-0"></i>
+            <span>القصيم - الرس - حي الملك فيصل</span>
+          </p>
+
+          <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200/80 text-emeraldDeep-900 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+            <i class="fas fa-id-card text-goldSoft-500"></i>
+            <span>رخصة رقم: <span class="ltr-safe">49696229</span></span>
+          </div>
+
+          <div class="bg-[#f8faf9] rounded-2xl p-4 space-y-2.5 border border-emeraldDeep-900/10">
+            <div class="text-xs font-bold text-slate-500">جوال وواتساب:</div>
+            <div class="flex flex-wrap gap-2.5">
+              <a href="tel:0502402057" class="ltr-safe flex-1 sm:flex-initial min-w-[140px] inline-flex items-center justify-center gap-2 bg-white hover:bg-emeraldDeep-900 hover:text-white border border-emeraldDeep-900/15 px-4 py-2.5 rounded-xl font-bold text-emeraldDeep-900 transition shadow-sm min-h-[44px]">
+                <i class="fab fa-whatsapp text-emerald-600"></i> 0502402057
+              </a>
+              <a href="tel:0534921461" class="ltr-safe flex-1 sm:flex-initial min-w-[140px] inline-flex items-center justify-center gap-2 bg-white hover:bg-emeraldDeep-900 hover:text-white border border-emeraldDeep-900/15 px-4 py-2.5 rounded-xl font-bold text-emeraldDeep-900 transition shadow-sm min-h-[44px]">
+                <i class="fab fa-whatsapp text-emerald-600"></i> 0534921461
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- فرع بريدة -->
+        <div class="card-pad luxury-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-goldSoft-500 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xl sm:text-2xl font-black text-emeraldDeep-950 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-goldSoft-500 text-emeraldDeep-950 flex items-center justify-center text-lg shrink-0">
+                <i class="fas fa-building"></i>
+              </span>
+              فرع بريدة
+            </h3>
+            <span class="bg-goldSoft-100 text-emeraldDeep-950 border border-goldSoft-400/50 text-xs font-extrabold px-3 py-1 rounded-full">
+              <i class="fas fa-star text-goldSoft-600"></i> فرع جديد
+            </span>
+          </div>
+
+          <p class="text-slate-700 font-bold text-sm sm:text-base flex items-start gap-2">
+            <i class="fas fa-map-pin text-goldSoft-500 mt-1 shrink-0"></i>
+            <span>بريدة - حي الإسكان - شارع عمر بن الخطاب</span>
+          </p>
+
+          <div class="inline-flex items-center gap-2 bg-goldSoft-100/80 border border-goldSoft-500/40 text-emeraldDeep-950 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+            <i class="fas fa-id-card text-goldSoft-600"></i>
+            <span>رخصة رقم: <span class="ltr-safe">46963225</span></span>
+          </div>
+
+          <div class="bg-amber-50/60 rounded-2xl p-4 space-y-2.5 border border-goldSoft-500/20">
+            <div class="text-xs font-bold text-slate-600">جوال وهاتف:</div>
+            <div class="flex flex-wrap gap-2.5">
+              <a href="tel:0542854565" class="ltr-safe flex-1 sm:flex-initial min-w-[140px] inline-flex items-center justify-center gap-2 bg-white hover:bg-emeraldDeep-900 hover:text-white border border-emeraldDeep-900/15 px-4 py-2.5 rounded-xl font-bold text-emeraldDeep-900 transition shadow-sm min-h-[44px]">
+                <i class="fab fa-whatsapp text-emerald-600"></i> 0542854565
+              </a>
+              <a href="tel:0163818538" class="ltr-safe flex-1 sm:flex-initial min-w-[140px] inline-flex items-center justify-center gap-2 bg-white hover:bg-emeraldDeep-900 hover:text-white border border-emeraldDeep-900/15 px-4 py-2.5 rounded-xl font-bold text-emeraldDeep-900 transition shadow-sm min-h-[44px]">
+                <i class="fas fa-phone text-emerald-600"></i> 0163818538
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-      <div>
-        <div class="info-icon"><i class="fas fa-phone-alt fa-2x" style="color:#1e6ea5;"></i></div>
-        <h3>📞 جوال واتساب</h3>
-        <div class="phone-numbers">
-          0502402057    |    0534921461
+
+      <!-- أوقات العمل - شريط أفقي أنيق -->
+      <div class="card-pad luxury-card rounded-2xl p-4 sm:px-8 sm:py-5 w-full flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6 text-center sm:text-right">
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="w-11 h-11 rounded-xl bg-emerald-50 text-emeraldDeep-800 border border-emerald-200/70 flex items-center justify-center text-lg shrink-0">
+            <i class="fas fa-clock"></i>
+          </span>
+          <span class="text-emeraldDeep-950 font-extrabold text-base sm:text-lg whitespace-nowrap">أوقات العمل</span>
         </div>
-        <p style="margin-top: 1rem;"><i class="fas fa-clock"></i> من السبت إلى الخميس 9ص - 8م</p>
-        <div class="blue-glow"><i class="fas fa-envelope"></i> alshrooqaladna@gmail.com</div>
-      </div>
-      <div>
-        <i class="fas fa-chalkboard fa-2x" style="color:#2779b0;"></i>
-        <p style="font-weight: 600;">معامل حاسب مجهزة ببرامج احترافية</p>
-        <i class="fas fa-wifi"></i> إنترنت فائق السرعة<br>
-        <i class="fas fa-headset"></i> دعم فني متواصل
-      </div>
-    </div>
-    <!-- تأكيد خاص بالتدريب المشترك -->
-    <div class="gender-unified" style="margin-top: 1.5rem; background: #d9efff; width: 100%; justify-content: center;">
-      <i class="fas fa-venus-mars fa-fw"></i> بيئة التدريب: مشترك (رجال ونساء) – قاعات منفصلة بنفس الإمكانيات والتجهيزات
-    </div>
-  </div>
 
-  <!-- شهادة الاعتماد ورقم الرخصة مع لمسة زرقاء وصور حاسب -->
-  <div style="background: #0a2e4e; border-radius: 2rem; padding: 1.6rem 2rem; color: #f0f9ff; margin-top: 1rem;">
-    <div style="display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;">
-      <i class="fas fa-scroll" style="font-size: 2.8rem; color:#ffcd7e;"></i>
-      <div>
-        <h3 style="font-weight: 800;">رخصة رقم: 49696229 | معهد الشروق الأدنى للتدريب</h3>
-        <p>معتمد من المؤسسة العامة للتدريب التقني والمهني – برامج تدريبية مطابقة للمعايير الوطنية للجودة. قاعات مجهزة بأحدث أجهزة الحاسب والملتيميديا، وتدريب مشترك يجمع بين الرجال والنساء في بيئة احترافية.</p>
+        <div class="hidden sm:block h-8 w-px bg-emeraldDeep-900/15"></div>
+
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1.5 text-sm sm:text-base font-bold text-emeraldDeep-900">
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <i class="far fa-calendar-check text-goldSoft-500"></i>
+            من السبت إلى الخميس
+          </span>
+          <span class="hidden sm:inline text-goldSoft-400 font-light">|</span>
+          <span class="inline-flex items-center gap-2 bg-emerald-50 text-emeraldDeep-800 border border-emerald-200/60 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap">
+            <i class="far fa-clock text-goldSoft-600"></i>
+            9:00 صباحاً - 8:00 مساءً
+          </span>
+        </div>
       </div>
+    </section>
+
+    <!-- 6. شهادة الاعتماد الختامية -->
+    <section class="card-pad luxury-dark rounded-3xl p-6 sm:p-10 text-white">
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-5 text-center md:text-right">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-goldSoft-500/20 border border-goldSoft-400/50 flex items-center justify-center text-goldSoft-300 text-3xl sm:text-4xl shrink-0">
+          <i class="fas fa-scroll"></i>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-lg sm:text-2xl font-black text-goldSoft-200 leading-snug">
+            معهد الشروق الأدنى للتدريب | رخصة الرس: 49696229 | رخصة بريدة: 46963225
+          </h3>
+          <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
+            معتمد من المؤسسة العامة للتدريب التقني والمهني – برامج تدريبية مطابقة للمعايير الوطنية للجودة. نخدمكم في فرعينا (<strong>الرس</strong> و<strong>بريدة</strong>) بقاعات مجهزة بأحدث أجهزة الحاسب والملتيميديا، وببيئة تدريب مشترك (رجال ونساء) في قاعات منفصلة بنفس الإمكانيات والتجهيزات.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. التذييل (Footer) -->
+  <footer class="bg-emeraldDeep-950 text-emerald-100/85 border-t-2 border-goldSoft-500/40 mt-10 w-full">
+    <div class="page-container max-w-7xl mx-auto px-6 py-8 text-center space-y-3">
+      <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs sm:text-sm font-semibold text-goldSoft-200">
+        <span><i class="fas fa-check text-goldSoft-400 ml-1"></i> فرع الرس (حي الملك فيصل)</span>
+        <span><i class="fas fa-check text-goldSoft-400 ml-1"></i> فرع بريدة (حي الإسكان - شارع عمر بن الخطاب)</span>
+        <span><i class="fas fa-venus-mars text-goldSoft-400 ml-1"></i> التدريب مشترك (رجال ونساء)</span>
+      </div>
+      <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+        <i class="far fa-copyright"></i> 2026 معهد الشروق الأدنى للتدريب – رخصة الرس: <strong class="text-white ltr-safe">49696229</strong> | رخصة بريدة: <strong class="text-white ltr-safe">46963225</strong> – جميع الحقوق محفوظة.
+      </p>
     </div>
-  </div>
-
-  <!-- لافتة ختامية عصرية مع صور رمزية للحاسب -->
-  <div style="display: flex; justify-content: center; gap: 1.5rem; margin: 2rem 0 1rem; flex-wrap: wrap;">
-    <div style="background:#ffffffc9; border-radius: 60px; padding: 0.4rem 1.2rem;"><i class="fas fa-computer"></i> أحدث أجهزة HP & Dell</div>
-    <div style="background:#ffffffc9; border-radius: 60px; padding: 0.4rem 1.2rem;"><i class="fas fa-person-chalkboard"></i> كوادر تدريبية محترفة</div>
-    <div style="background:#ffffffc9; border-radius: 60px; padding: 0.4rem 1.2rem;"><i class="fas fa-venus-mars"></i> تدريب مشترك رجال ونساء</div>
-  </div>
-
-  <footer>
-    <i class="fas fa-copyright"></i> 2026 معهد الشروق الأدنى للتدريب – القصيم الرس حي الملك فيصل – رقم الاعتماد 49696229 – بيئة تدريب مشترك (رجال ونساء) – جميع الحقوق محفوظة
   </footer>
-</div>
+
+  <!-- سكربت التصفية التفاعلية للدورات -->
+  <script>
+    function filterCourses(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.course-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
 
 </body>
 </html>
