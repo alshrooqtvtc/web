@@ -89,9 +89,9 @@
     }
 
     .luxury-dark {
-      background: linear-gradient(135deg, #042f2e 0%, #064e3b 55%, #0f766e 100%);
-      border: 1px solid rgba(212, 163, 83, 0.35);
-      box-shadow: 0 20px 40px -12px rgba(4, 47, 46, 0.32);
+      background: linear-gradient(135deg, #090d16 0%, #0f2942 48%, #0e7490 100%);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 24px 48px -14px rgba(15, 23, 42, 0.38), 0 8px 20px -8px rgba(14, 116, 144, 0.22);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -179,13 +179,13 @@
 <body class="antialiased">
 
   <!-- 1. شريط الاعتماد العلوي -->
-  <header class="bg-emeraldDeep-950 text-emerald-50 border-b-2 border-goldSoft-500 sticky top-0 z-50 shadow-lg w-full">
+  <header class="bg-gradient-to-l from-slate-950 via-[#0f172a] to-[#0b3b4c] text-slate-100 border-b-2 border-amber-400/70 sticky top-0 z-50 shadow-lg w-full backdrop-blur-md">
     <div class="page-container max-w-7xl mx-auto px-6 py-2.5 flex flex-col md:flex-row justify-between items-center gap-2 text-center md:text-right">
       <div class="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold leading-snug">
         <i class="fas fa-award text-goldSoft-400 text-base shrink-0"></i>
         <span>معتمد من المؤسسة العامة للتدريب التقني والمهني <span class="text-goldSoft-300 font-bold">(TVTC)</span></span>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 bg-emeraldDeep-900/90 border border-goldSoft-500/45 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-goldSoft-200 max-w-full">
+      <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 bg-white/10 border border-amber-300/40 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-amber-200 max-w-full">
         <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
           <i class="fas fa-id-card text-goldSoft-400"></i>
           رخصة الرس: <span class="ltr-safe text-white">49696229</span>
@@ -204,15 +204,15 @@
     <!-- 2. القسم الرئيسي (Hero Section) -->
     <section class="hero-pad relative overflow-hidden rounded-3xl luxury-dark text-white p-8 sm:p-12 lg:p-14">
       <!-- زخارف خلفية ناعمة وغير متداخلة -->
-      <div class="absolute -top-24 -left-24 w-64 h-64 bg-goldSoft-500/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-emeraldDeep-600/25 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-24 -left-24 w-64 h-64 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute bottom-6 left-10 opacity-10 pointer-events-none hidden lg:block">
         <i class="fas fa-laptop-code text-[170px] text-goldSoft-200"></i>
       </div>
 
       <div class="relative z-10 max-w-4xl space-y-5 sm:space-y-6">
         <!-- شارة التدريب المشترك -->
-        <div class="inline-flex flex-wrap items-center gap-2 bg-gradient-to-l from-goldSoft-500/25 to-emeraldDeep-900/70 border border-goldSoft-400/60 text-goldSoft-100 px-4 py-2 rounded-2xl sm:rounded-full text-xs sm:text-base font-bold shadow-sm">
+        <div class="inline-flex flex-wrap items-center gap-2 bg-gradient-to-l from-amber-400/20 via-cyan-500/15 to-slate-900/70 border border-amber-300/50 text-amber-100 px-4 py-2 rounded-2xl sm:rounded-full text-xs sm:text-base font-bold shadow-sm">
           <i class="fas fa-user-friends text-goldSoft-300 shrink-0"></i>
           <span>التدريب مشترك (رجال ونساء) في قاعات منفصلة بنفس التجهيزات</span>
           <i class="fas fa-venus-mars text-goldSoft-300 shrink-0"></i>
@@ -220,7 +220,7 @@
 
         <!-- اسم المعهد -->
         <h1 class="fluid-h1 font-black tracking-tight">
-          معهد <span class="text-transparent bg-clip-text bg-gradient-to-l from-goldSoft-300 via-goldSoft-200 to-goldSoft-100">الشروق الأدنى</span> للتدريب
+          معهد <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-amber-100 to-cyan-200">الشروق الأدنى</span> للتدريب
         </h1>
 
         <!-- وصف قصير -->
@@ -242,14 +242,14 @@
         </div>
 
         <!-- شارة المعامل -->
-        <div class="inline-flex flex-wrap items-center gap-2.5 bg-emeraldDeep-950/65 border border-goldSoft-500/40 px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-goldSoft-100 font-semibold">
+        <div class="inline-flex flex-wrap items-center gap-2.5 bg-slate-950/55 border border-cyan-300/35 px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-cyan-100 font-semibold">
           <i class="fas fa-microchip text-goldSoft-400"></i>
           <span>معامل حاسب آلي مجهزة بالكامل | قاعات تدريب تفاعلية حديثة</span>
         </div>
 
         <!-- أزرار الانتقال السريع -->
         <div class="flex flex-col sm:flex-row gap-3 pt-2">
-          <a href="#courses" class="inline-flex items-center justify-center gap-2 bg-gradient-to-l from-goldSoft-500 to-goldSoft-400 hover:from-goldSoft-400 hover:to-goldSoft-300 text-emeraldDeep-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition min-h-[48px]">
+          <a href="#courses" class="inline-flex items-center justify-center gap-2 bg-gradient-to-l from-amber-400 to-amber-300 hover:from-amber-300 hover:to-cyan-200 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition min-h-[48px]">
             <i class="fas fa-layer-group"></i> استعرض الدورات التدريبية
           </a>
           <a href="#branches" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-6 py-3.5 rounded-2xl transition min-h-[48px]">
@@ -586,19 +586,18 @@
               </a>
             </div>
           </div>
-
-          <!-- باركود الموقع على الخريطة - فرع الرس -->
-          <div class="bg-[#f8faf9] rounded-2xl p-4 border border-emeraldDeep-900/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-center sm:text-right space-y-1">
+          <!-- رابط الموقع على الخريطة - فرع الرس -->
+          <div class="bg-[#f8faf9] rounded-2xl p-4 border border-emeraldDeep-900/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-center sm:text-right space-y-0.5">
               <div class="text-sm font-extrabold text-emeraldDeep-950 flex items-center justify-center sm:justify-start gap-2">
-                <i class="fas fa-qrcode text-goldSoft-500"></i>
+                <i class="fas fa-map-location-dot text-goldSoft-500"></i>
                 <span>الموقع على الخريطة - فرع الرس</span>
               </div>
-              <p class="text-xs font-semibold text-slate-500">امسح الرمز للوصول عبر الخريطة</p>
+              <p class="text-xs font-semibold text-slate-500">افتح الموقع مباشرة في خرائط Google</p>
             </div>
-            <div class="bg-white p-2 rounded-2xl border border-emeraldDeep-900/10 shadow-md shrink-0">
-              <img src="باركود موقعنا بالرس.png" alt="باركود الموقع على الخريطة - فرع الرس" class="w-24 h-24 sm:w-28 sm:h-28 object-contain rounded-xl">
-            </div>
+            <a href="https://maps.app.goo.gl/ZTgN5KLLutnPgZpR8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-goldSoft-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition min-h-[44px] shrink-0">
+              <i class="fas fa-external-link-alt"></i> فتح الخريطة
+            </a>
           </div>
         </div>
 
@@ -637,19 +636,18 @@
               </a>
             </div>
           </div>
-
-          <!-- باركود الموقع على الخريطة - فرع بريدة -->
-          <div class="bg-amber-50/60 rounded-2xl p-4 border border-goldSoft-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-center sm:text-right space-y-1">
+          <!-- رابط الموقع على الخريطة - فرع بريدة -->
+          <div class="bg-amber-50/60 rounded-2xl p-4 border border-goldSoft-500/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-center sm:text-right space-y-0.5">
               <div class="text-sm font-extrabold text-emeraldDeep-950 flex items-center justify-center sm:justify-start gap-2">
-                <i class="fas fa-qrcode text-goldSoft-600"></i>
+                <i class="fas fa-map-location-dot text-goldSoft-600"></i>
                 <span>الموقع على الخريطة - فرع بريدة</span>
               </div>
-              <p class="text-xs font-semibold text-slate-600">امسح الرمز للوصول عبر الخريطة</p>
+              <p class="text-xs font-semibold text-slate-600">افتح الموقع مباشرة في خرائط Google</p>
             </div>
-            <div class="bg-white p-2 rounded-2xl border border-goldSoft-500/30 shadow-md shrink-0">
-              <img src="2.png" alt="باركود الموقع على الخريطة - فرع بريدة" class="w-24 h-24 sm:w-28 sm:h-28 object-contain rounded-xl">
-            </div>
+            <a href="https://maps.app.goo.gl/efqR6FurVei2DvxZ6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-goldSoft-500 hover:bg-goldSoft-400 text-emeraldDeep-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition min-h-[44px] shrink-0">
+              <i class="fas fa-external-link-alt"></i> فتح الخريطة
+            </a>
           </div>
         </div>
       </div>
